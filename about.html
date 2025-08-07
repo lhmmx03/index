@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About - Jinny Gudaren</title>
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:700|Roboto:400&display=swap" rel="stylesheet">
+  <!-- Font Awesome CDN for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Roboto', Arial, sans-serif;
+      /* Updated background with a modern dark purple/blue gradient and grid pattern */
+      background:
+        repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.03) 0% 25%, transparent 25% 50%) 0 0 / 20px 20px,
+        linear-gradient(135deg, #120A2F 0%, #2C0A5F 100%);
+      color: #fff;
+    }
+    .container {
+      max-width: 900px;
+      margin: 60px auto 0 auto;
+      background: rgba(0,0,0,0.7);
+      border-radius: 18px;
+      padding: 40px 30px 30px 30px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .content-layout {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      gap: 30px;
+      /* Aligns items to the top to move the image higher */
+      align-items: flex-start;
+    }
+
+    @media (min-width: 768px) {
+      .content-layout {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start; /* Keeps alignment at the top on larger screens */
+      }
+    }
+
+    .text-column {
+      flex: 1;
+      min-width: 300px;
+      text-align: left;
+    }
+
+    .image-column {
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .image-column {
+        width: auto;
+        justify-content: flex-end;
+      }
+    }
+
+    .profile-img {
+      width: 300px;
+      height: 300px;
+      object-fit: cover;
+      box-shadow: 0 4px 24px #000;
+      display: block;
+    }
+    .about-title {
+      font-family: 'Montserrat', Arial, sans-serif;
+      /* Decreased font size further */
+      font-size: 1.5em;
+      color: #F2C94C;
+      margin-bottom: 18px;
+      text-shadow: 0 4px 24px #000, 0 1px 0 #333;
+      text-align: left;
+    }
+    .wow-btn {
+      font-size: 1.1em;
+      /* Updated button gradient to match the new color scheme */
+      background: linear-gradient(90deg, #8A2BE2 0%, #FF69B4 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 14px 28px;
+      margin: 10px 8px 30px 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+      transition: transform 0.18s, box-shadow 0.18s, background 0.3s;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .wow-btn:hover {
+      background: linear-gradient(90deg, #FF69B4 0%, #8A2BE2 100%);
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.28);
+    }
+    h2 {
+      /* Updated heading color to match the new palette */
+      color: #F2C94C;
+      font-family: 'Montserrat', Arial, sans-serif;
+      margin-top: 32px;
+      margin-bottom: 12px;
+      /* Centered and increased font size */
+      text-align: center;
+      width: 100%;
+      font-size: 3em;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      font-size: 1.1em;
+      text-align: left;
+    }
+    ul li {
+      margin-bottom: 10px;
+    }
+    ul li::before {
+      content: "• ";
+      /* Updated bullet color to match the new palette */
+      color: #8A2BE2;
+      font-size: 1.2em;
+    }
+    ul li i {
+      vertical-align: middle;
+      margin-right: 10px;
+      font-size: 1.2em;
+      /* Updated icon color to match the new palette */
+      color: #8A2BE2;
+    }
+    a {
+      /* Updated link color to match the new palette */
+      color: #F2C94C;
+      text-decoration: none;
+      font-weight: bold;
+      transition: color 0.2s;
+    }
+    a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+    .container p {
+      text-align: left;
+    }
+
+    /* New styles for footer links and icons */
+    .footer-links {
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        display: flex;
+        gap: 20px;
+    }
+    .footer-links a {
+        font-size: 1.8em;
+        color: #F2C94C;
+        transition: color 0.2s;
+    }
+    .footer-links a:hover {
+        color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div style="position: absolute; top: 40px; right: 40px;">
+      <button class="wow-btn" onclick="window.location.href='index.html'">Back to Home</button>
+    </div>
+
+    <div class="content-layout">
+      <div class="text-column">
+        <div class="about-title">About </div>
+        <h2>
+          Hello! I'm Jinny Gudaren.
+        </h2>
+        <!-- The <p> tag was updated with new styles for spacing and font size -->
+        <p style="font-size: 1.45em; margin-top: 30px; margin-bottom: 30px;font-weight: 300">
+          I am a second-year Criminology student of criminal justice education at the University of the Cordilleras.
+        </p>
+        <h3>Hobbies & Interests</h3>
+        <ul>
+          <li><i class="fas fa-computer"></i> Technology</li>
+          <li><i class="fas fa-headphones"></i> Listening to music</li>
+          <li><i class="fas fa-tv"></i> Watching dramas/movies</li>
+          <li><i class="fas fa-guitar"></i> Playing guitar</li>
+          <li><i class="fas fa-suitcase"></i> Traveling</li>
+          <li><i class="fas fa-balance-scale"></i> Law enforcement and public safety</li>
+          <li><i class="fas fa-flask"></i> Forensic science and investigation</li>
+          <li><i class="fas fa-book"></i> Legal studies and justice systems</li>
+          <li><i class="fas fa-hand-holding-heart"></i> Community service and volunteering</li>
+        </ul>
+        <p style="margin-top:30px;">
+          Contact me: <a href="mailto:jinnygudaren03@gmail.com">jinnygudaren03@gmail.com</a>
+        </p>
+      </div>
+      <div class="image-column">
+        
+        <img src="jmg.jpg" alt="Jinny Gudaren" class="profile-img">
+      </div>
+    </div>
+  </div>
+
+  <!-- Social media icons in the lower-left corner -->
+  <div class="footer-links">
+    <a href="mailto:jinnygudaren03@gmail.com"><i class="fas fa-envelope"></i></a>
+    <!-- The Discord link has been corrected -->
+    <a href="https://discordapp.com/users/1402929555001446410"><i class="fab fa-discord"></i></a>
+    
+  </div>
+</body>
+</html>

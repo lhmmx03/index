@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criminal Justice Hub - Community Engagement</title>
+    <style>
+        /*
+         * A new color palette has been applied for a fresh look.
+         * The colors are now centered around a deep blue with a bright green accent.
+         * This improves readability on the dark background.
+         */
+        :root {
+            --primary-color: #1a2a33;       /* Deep blue for headers and primary elements */
+            --secondary-color: #4CAF50;     /* Vibrant green for buttons and highlights */
+            --light-color: #e0e0e0;         /* Light gray for main text on dark backgrounds */
+            --dark-color: #0f1c24;          /* Even darker blue for subtle contrast */
+            --highlight-color: #ffc107;     /* Bright yellow for alerts and special states */
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif; /* Using a modern font */
+        }
+        
+        body {
+            background-color: var(--dark-color); /* Updated for a consistent dark theme */
+            color: var(--light-color); /* Main body text is now light */
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+            border-bottom: 3px solid var(--secondary-color);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .post-form {
+            background-color: var(--primary-color);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--secondary-color); /* Labels are now the accent green */
+        }
+        
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--dark-color);
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+            background-color: #33434d; /* A slightly lighter dark for input fields */
+            color: var(--light-color);
+        }
+        
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: var(--secondary-color);
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        button {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        button:hover {
+            background-color: #388e3c; /* Darker shade of green on hover */
+        }
+        
+        .posts-container {
+            margin-top: 30px;
+        }
+        
+        .post {
+            background-color: var(--primary-color);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #444; /* Darker border for contrast */
+            padding-bottom: 15px;
+        }
+        
+        .post-author {
+            font-weight: 600;
+            color: var(--secondary-color); /* Author name is now the accent green */
+        }
+        
+        .post-date {
+            color: #8899a6; /* A softer gray */
+            font-size: 0.9rem;
+        }
+        
+        .post-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--light-color); /* Post title is now light for visibility */
+        }
+        
+        .post-content {
+            margin-bottom: 20px;
+            line-height: 1.7;
+            color: var(--light-color); /* Post content is now light */
+        }
+        
+        .reply-btn {
+            background-color: #555; /* A neutral gray for the reply button */
+            color: var(--light-color);
+            margin-right: 10px;
+        }
+        
+        .reply-btn:hover {
+            background-color: #666;
+        }
+        
+        .replies {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+        }
+        
+        .reply {
+            background-color: #263840; /* A slightly different dark shade for replies */
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        
+        .reply-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .reply-author {
+            font-weight: 600;
+            color: var(--secondary-color); /* Reply author is also the accent green */
+        }
+        
+        .reply-date {
+            color: #8899a6;
+        }
+        
+        .reply-form {
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .no-posts {
+            text-align: center;
+            padding: 40px;
+            color: #8899a6;
+            font-style: italic;
+        }
+        
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            display: none;
+        }
+        
+        .alert-success {
+            background-color: #4CAF50;
+            color: white;
+            border: 1px solid #388e3c;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .post-header, .reply-header {
+                flex-direction: column;
+            }
+            
+            .post-date, .reply-date {
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Criminal Justice Hub</h1>
+            <p class="subtitle">Community Engagement Platform</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div id="alert" class="alert alert-success">
+            Your post has been successfully submitted!
+        </div>
+        
+        <div class="post-form">
+            <h2>Start a New Post</h2>
+            <!-- This is the new encouraging text you requested -->
+            <p style="color: var(--light-color); margin-bottom: 20px;">Ready to post? Whether you have a burning question, an interesting idea, or something cool to share, we want to hear from you.</p>
+            <form id="newPostForm">
+                <div class="form-group">
+                    <label for="postTitle">Title</label>
+                    <input type="text" id="postTitle" placeholder="Enter post title" required>
+                </div>
+                <div class="form-group">
+                    <label for="postAuthor">Your Name</label>
+                    <input type="text" id="postAuthor" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="postContent">Content</label>
+                    <textarea id="postContent" placeholder="Write your post here..." required></textarea>
+                </div>
+                <button type="submit">Submit Post</button>
+            </form>
+        </div>
+        
+        <div class="posts-container" id="postsContainer">
+            <div class="no-posts" id="noPosts">
+                <!-- Updated message to be more engaging -->
+                No posts yet. Be the first to share your thoughts and start a conversation!
+            </div>
+            
+            <!-- Sample post (will be populated by JavaScript) -->
+            <!--
+            <div class="post">
+                <div class="post-header">
+                    <span class="post-author">John Doe</span>
+                    <span class="post-date">June 15, 2023</span>
+                </div>
+                <h3 class="post-title">Understanding Your Rights During Arrest</h3>
+                <div class="post-content">
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam euismod, nisl eget aliquam ultricies, nunc nisl aliquet nunc, quis aliquam nisl nunc quis nisl.</p>
+                </div>
+                <button class="reply-btn" onclick="toggleReplyForm(this)">Reply</button>
+                <div class="reply-form">
+                    <div class="form-group">
+                        <label for="replyAuthor">Your Name</label>
+                        <input type="text" class="replyAuthor" placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="replyContent">Your Reply</label>
+                        <textarea class="replyContent" placeholder="Write your reply here..."></textarea>
+                    </div>
+                    <button class="submit-reply" onclick="addReply(this)">Submit Reply</button>
+                </div>
+                <div class="replies">
+                    <div class="reply">
+                        <div class="reply-header">
+                            <span class="reply-author">Jane Smith</span>
+                            <span class="reply-date">June 16, 2023</span>
+                        </div>
+                        <div class="reply-content">
+                            <p>This was very helpful, thank you!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load any saved posts from localStorage
+            loadPosts();
+            
+            // Handle new post submission
+            document.getElementById('newPostForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const title = document.getElementById('postTitle').value;
+                const author = document.getElementById('postAuthor').value;
+                const content = document.getElementById('postContent').value;
+                
+                if (title && author && content) {
+                    addNewPost(title, author, content);
+                    
+                    // Clear the form
+                    document.getElementById('newPostForm').reset();
+                    
+                    // Show success message
+                    const alert = document.getElementById('alert');
+                    alert.style.display = 'block';
+                    setTimeout(() => {
+                        alert.style.display = 'none';
+                    }, 3000);
+                }
+            });
+        });
+        
+        function addNewPost(title, author, content) {
+            const postsContainer = document.getElementById('postsContainer');
+            const noPosts = document.getElementById('noPosts');
+            
+            // Hide "no posts" message if it's showing
+            if (noPosts.style.display !== 'none') {
+                noPosts.style.display = 'none';
+            }
+            
+            // Create new post element
+            const postDiv = document.createElement('div');
+            postDiv.className = 'post';
+            postDiv.innerHTML = `
+                <div class="post-header">
+                    <span class="post-author">${author}</span>
+                    <span class="post-date">${new Date().toLocaleDateString()}</span>
+                </div>
+                <h3 class="post-title">${title}</h3>
+                <div class="post-content">
+                    <p>${content.replace(/\n/g, '<br>')}</p>
+                </div>
+                <button class="reply-btn" onclick="toggleReplyForm(this)">Reply</button>
+                <div class="reply-form">
+                    <div class="form-group">
+                        <label for="replyAuthor">Your Name</label>
+                        <input type="text" class="replyAuthor" placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="replyContent">Your Reply</label>
+                        <textarea class="replyContent" placeholder="Write your reply here..."></textarea>
+                    </div>
+                    <button class="submit-reply" onclick="addReply(this)">Submit Reply</button>
+                </div>
+                <div class="replies"></div>
+            `;
+            
+            // Add to the top of the posts container
+            postsContainer.insertBefore(postDiv, postsContainer.firstChild);
+            
+            // Save posts to localStorage
+            savePosts();
+        }
+        
+        function toggleReplyForm(button) {
+            const replyForm = button.nextElementSibling;
+            replyForm.style.display = replyForm.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        function addReply(button) {
+            const post = button.parentElement.parentElement;
+            const authorInput = post.querySelector('.replyAuthor');
+            const contentInput = post.querySelector('.replyContent');
+            
+            const author = authorInput.value;
+            const content = contentInput.value;
+            
+            if (author && content) {
+                const repliesContainer = post.querySelector('.replies');
+                
+                const replyDiv = document.createElement('div');
+                replyDiv.className = 'reply';
+                replyDiv.innerHTML = `
+                    <div class="reply-header">
+                        <span class="reply-author">${author}</span>
+                        <span class="reply-date">${new Date().toLocaleDateString()}</span>
+                    </div>
+                    <div class="reply-content">
+                        <p>${content.replace(/\n/g, '<br>')}</p>
+                    </div>
+                `;
+                
+                repliesContainer.appendChild(replyDiv);
+                
+                // Clear the form and hide it
+                authorInput.value = '';
+                contentInput.value = '';
+                button.parentElement.style.display = 'none';
+                
+                // Save posts to localStorage
+                savePosts();
+            }
+        }
+        
+        function savePosts() {
+            const postsContainer = document.getElementById('postsContainer');
+            const posts = postsContainer.querySelectorAll('.post');
+            const postsData = [];
+            
+            posts.forEach(post => {
+                const postData = {
+                    title: post.querySelector('.post-title').textContent,
+                    author: post.querySelector('.post-author').textContent,
+                    date: post.querySelector('.post-date').textContent,
+                    content: post.querySelector('.post-content').innerHTML,
+                    replies: []
+                };
+                
+                const replies = post.querySelectorAll('.reply');
+                replies.forEach(reply => {
+                    postData.replies.push({
+                        author: reply.querySelector('.reply-author').textContent,
+                        date: reply.querySelector('.reply-date').textContent,
+                        content: reply.querySelector('.reply-content').innerHTML
+                    });
+                });
+                
+                postsData.push(postData);
+            });
+            
+            localStorage.setItem('communityPosts', JSON.stringify(postsData));
+        }
+        
+        function loadPosts() {
+            const savedPosts = localStorage.getItem('communityPosts');
+            if (savedPosts) {
+                const postsData = JSON.parse(savedPosts);
+                const postsContainer = document.getElementById('postsContainer');
+                const noPosts = document.getElementById('noPosts');
+                
+                noPosts.style.display = 'none';
+                
+                postsData.forEach(postData => {
+                    const postDiv = document.createElement('div');
+                    postDiv.className = 'post';
+                    
+                    let repliesHTML = '';
+                    postData.replies.forEach(reply => {
+                        repliesHTML += `
+                            <div class="reply">
+                                <div class="reply-header">
+                                    <span class="reply-author">${reply.author}</span>
+                                    <span class="reply-date">${reply.date}</span>
+                                </div>
+                                <div class="reply-content">
+                                    ${reply.content}
+                                </div>
+                            </div>
+                        `;
+                    });
+                    
+                    postDiv.innerHTML = `
+                        <div class="post-header">
+                            <span class="post-author">${postData.author}</span>
+                            <span class="post-date">${postData.date}</span>
+                        </div>
+                        <h3 class="post-title">${postData.title}</h3>
+                        <div class="post-content">
+                            ${postData.content}
+                        </div>
+                        <button class="reply-btn" onclick="toggleReplyForm(this)">Reply</button>
+                        <div class="reply-form">
+                            <div class="form-group">
+                                <label for="replyAuthor">Your Name</label>
+                                <input type="text" class="replyAuthor" placeholder="Enter your name">
+                            </div>
+                            <div class="form-group">
+                                <label for="replyContent">Your Reply</label>
+                                <textarea class="replyContent" placeholder="Write your reply here..."></textarea>
+                            </div>
+                            <button class="submit-reply" onclick="addReply(this)">Submit Reply</button>
+                        </div>
+                        <div class="replies">
+                            ${repliesHTML}
+                        </div>
+                    `;
+                    
+                    postsContainer.appendChild(postDiv);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
